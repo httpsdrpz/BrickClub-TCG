@@ -1,0 +1,7 @@
+import { searchHistory } from '../../src/features/search/services/search-history';
+const mockRun=jest.fn(async()=>({})); const mockAll=jest.fn(async()=>[{query_text:'Pikachu'}]);
+jest.mock('../../src/data/local/database',()=>({openLocalDatabase:async()=>({execAsync:jest.fn(async()=>{}),getAllAsync:(...args:unknown[])=>mockAll(...args as []),runAsync:(...args:unknown[])=>mockRun(...args as []),withExclusiveTransactionAsync:async(fn:(tx:unknown)=>Promise<void>)=>fn({runAsync:mockRun})})}));
+beforeEach(()=>{mockRun.mockClear();mockAll.mockClear();});
+test('history uses scoped bound parameters for untrusted text',async()=>{const text="Pika'; DROP TABLE club_cache;--"; await searchHistory.remember('account-a',text); const call=mockRun.mock.calls[0] as unknown[]; expect(call[0]).toBe('INSERT OR REPLACE INTO brick_search_history VALUES(?,?,?,?)'); expect(call).toContain(text); expect(call).toContain('account-a'); expect(String(call[0])).not.toContain(text);});
+test('reads and clears only current scope',async()=>{expect(await searchHistory.read('account-a')).toEqual(['Pikachu']); await searchHistory.clear('account-a'); expect(mockRun).toHaveBeenCalledWith('DELETE FROM brick_search_history WHERE scope=?','account-a');});
+test('oversized and empty entries do not write history',async()=>{await searchHistory.remember('a',' ');await searchHistory.remember('a','x'.repeat(161));expect(mockRun).not.toHaveBeenCalled();});

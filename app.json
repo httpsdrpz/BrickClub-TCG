@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "BrickClub TCG",
+    "slug": "brickclub-tcg",
+    "version": "0.1.0",
+    "scheme": "brickclubtcg",
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0B0D",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Autorize a câmera para fotografar suas cartas e confirmar os dados no catálogo.",
+          "microphonePermission": false,
+          "barcodeScannerEnabled": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-status-bar",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Escolha uma imagem da carta para consultar manualmente no catálogo.",
+          "cameraPermission": "Autorize a câmera para fotografar suas cartas e confirmar os dados no catálogo.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.brickclubtcg.app",
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE"
+      ],
+      "allowBackup": false,
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "com.brickclubtcg.app",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": false,
+          "NSAllowsLocalNetworking": false,
+          "NSExceptionDomains": {}
+        }
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "568311da-d714-4484-a028-57a5df150aa5"
+      }
+    },
+    "owner": "drpzbrickclub"
+  }
+}

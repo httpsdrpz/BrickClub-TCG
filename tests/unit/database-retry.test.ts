@@ -1,0 +1,3 @@
+import { openLocalDatabase } from '../../src/data/local/database';
+const mockOpen=jest.fn();jest.mock('expo-sqlite',()=>({openDatabaseAsync:(...args:unknown[])=>mockOpen(...args)}));
+test('failed opening can be retried while simultaneous callers reuse one connection',async()=>{mockOpen.mockRejectedValueOnce(new Error('disk unavailable')).mockResolvedValueOnce({testConnection:true});const first=openLocalDatabase();expect(openLocalDatabase()).toBe(first);await expect(first).rejects.toThrow('disk unavailable');const next=openLocalDatabase();expect(openLocalDatabase()).toBe(next);await expect(next).resolves.toEqual({testConnection:true});expect(mockOpen).toHaveBeenCalledTimes(2);});

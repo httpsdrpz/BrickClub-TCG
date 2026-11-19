@@ -1,0 +1,15 @@
+node_modules
+dist
+outputs
+.git
+.env*
+backend
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.jks
+*.keystore
+credentials.json
+coverage
+.codex

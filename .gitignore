@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+/dist/
+/android/
+/ios/
+coverage/
+expo-env.d.ts
+.env*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+credentials.json
+backend/*.sqlite*
+
